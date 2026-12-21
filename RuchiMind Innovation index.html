@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RuchiMind Innovations — Startup Tech &amp; Creative Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070414;
+      --surface: rgba(20, 12, 46, 0.78);
+      --surface-hi: rgba(38, 20, 84, 0.92);
+      --line: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --violet: #a855f7;
+      --pink: #ec4899;
+      --cyan: #22d3ee;
+      --amber: #fbbf24;
+      --mint: #34d399;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .aurora {
+      position: fixed;
+      inset: -25%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(168, 85, 247, 0.42), transparent 36%),
+        radial-gradient(circle at 82% 18%, rgba(34, 211, 238, 0.34), transparent 38%),
+        radial-gradient(circle at 75% 80%, rgba(236, 72, 153, 0.34), transparent 40%),
+        radial-gradient(circle at 25% 82%, rgba(251, 191, 36, 0.22), transparent 38%);
+      filter: blur(55px);
+      animation: auroraShift 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraShift {
+      0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+      50% { transform: translate3d(-2%, 2%, 0) scale(1.06) rotate(3deg); }
+      100% { transform: translate3d(2%, -2%, 0) scale(1.04) rotate(-3deg); }
+    }
+
+    @keyframes borderSpin {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 0.9rem 6%;
+      background: rgba(7, 4, 20, 0.78);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text);
+      font-family: "Cinzel", serif;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      font-size: 1.05rem;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      flex-shrink: 0;
+    }
+
+    .logo-fallback {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #070414;
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    nav { display: flex; align-items: center; gap: 1.3rem; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.92rem; }
+    nav a:hover { color: #ffffff; }
+
+    .nav-pill {
+      padding: 0.52rem 1.15rem;
+      border-radius: 999px;
+      color: #070414 !important;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--cyan), var(--mint), var(--amber));
+    }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 4.5rem 6% 3.5rem;
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    .hero-copy { text-align: left; }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.38rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fef08a;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      margin-bottom: 1.15rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 12px var(--mint);
+    }
+
+    .hero h1 {
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+      line-height: 1.05;
+      font-weight: 800;
+      margin-bottom: 1.15rem;
+      background: linear-gradient(90deg, #ffffff, #f0abfc, #67e8f9, #fde047);
+      background-size: 220% 220%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: borderSpin 8s ease infinite;
+    }
+
+    .hero p {
+      max-width: 660px;
+      margin-bottom: 0.9rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-visual {
+      margin: 0;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: var(--surface);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-visual img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 420px;
+      object-fit: cover;
+    }
+
+    .emblem-fallback {
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .hero-actions {
+      margin-top: 1.6rem;
+      display: flex;
+      gap: 0.95rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-rainbow, .btn-outline {
+      text-decoration: none;
+      padding: 0.92rem 1.8rem;
+      border-radius: 999px;
+      font-weight: 800;
+      transition: transform 0.25s ease;
+    }
+
+    .btn-rainbow {
+      color: #070414;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink), var(--amber));
+      background-size: 240% 240%;
+      animation: borderSpin 6s ease infinite;
+      box-shadow: 0 14px 36px rgba(168, 85, 247, 0.45);
+    }
+
+    .btn-outline {
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .btn-rainbow:hover, .btn-outline:hover { transform: translateY(-3px); }
+
+    .ribbon {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 0.85rem 0;
+    }
+
+    .ribbon-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 22s linear infinite;
+    }
+
+    .ribbon-track span {
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.88rem;
+      padding: 0 2rem;
+      color: #f5d0fe;
+    }
+
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 4rem 6%;
+    }
+
+    .sec-title {
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(1.8rem, 3.3vw, 2.5rem);
+      margin-bottom: 1.8rem;
+    }
+
+    .sec-title::after {
+      content: "";
+      display: block;
+      width: 92px;
+      height: 4px;
+      margin-top: 0.5rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--pink), var(--amber));
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 1.75rem;
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+      transition: transform 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: var(--card-accent, linear-gradient(90deg, var(--violet), var(--cyan)));
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      background: var(--surface-hi);
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 0.5rem;
+    }
+
+    .card h3 { font-family: "Outfit", sans-serif; font-size: 1.24rem; margin-bottom: 0.55rem; }
+    .card p { color: var(--muted); font-size: 0.96rem; }
+
+    .c-pink { --card-accent: linear-gradient(90deg, var(--pink), var(--amber)); }
+    .c-cyan { --card-accent: linear-gradient(90deg, var(--cyan), var(--violet)); }
+    .c-mint { --card-accent: linear-gradient(90deg, var(--mint), var(--cyan)); }
+    .c-amber { --card-accent: linear-gradient(90deg, var(--amber), var(--pink)); }
+
+    .trust-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 1rem;
+    }
+
+    .trust-list li {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.15rem 1.3rem;
+      font-weight: 600;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .trust-list li:hover { transform: translateX(5px); border-color: var(--mint); }
+
+    .loop-box {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(34, 211, 238, 0.14), rgba(236, 72, 153, 0.18));
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 26px;
+      padding: 2.5rem 1.6rem;
+      text-align: center;
+    }
+
+    .loop-steps {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.1rem;
+    }
+
+    .loop-steps span {
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      background: rgba(7, 4, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .loop-steps .arrow { padding: 0; border: 0; background: none; color: var(--amber); font-size: 1.3rem; }
+
+    .contact-card {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.15), rgba(168, 85, 247, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 26px;
+      padding: 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.6rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-card p { color: var(--muted); margin-top: 0.45rem; }
+    .contact-card a { color: #f5d0fe; text-decoration: none; font-weight: 600; }
+    .contact-card a:hover { text-decoration: underline; }
+
+    .contact-actions { display: flex; flex-direction: column; gap: 0.7rem; align-items: flex-start; }
+
+    .phone-btn {
+      text-decoration: none !important;
+      font-family: "Outfit", sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #070414 !important;
+      background: linear-gradient(90deg, var(--mint), var(--cyan));
+      padding: 0.9rem 1.55rem;
+      border-radius: 16px;
+      display: inline-block;
+      transition: transform 0.22s ease;
+    }
+
+    .phone-btn:hover { transform: scale(1.04); }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2.4rem 6%;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero-copy { text-align: center; }
+      .hero-actions { justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora, .hero h1, .btn-rainbow, .ribbon-track { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <header>
+    <a class="brand" href="#top">
+      <img
+        id="header-logo"
+        class="brand-logo"
+        src="logo.webp"
+        alt="RuchiMind Innovations logo"
+        onerror="handleLogoError(this, 'header')"
+      />
+      <span id="header-logo-fallback" class="logo-fallback" style="display:none;" aria-hidden="true">RM</span>
+      <span>RuchiMind Innovations</span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#trust">Why Us</a>
+      <a href="#approach">Approach</a>
+      <a href="#contact" class="nav-pill">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="status-chip"><span class="status-dot"></span>Early-Stage Startup &bull; Built With Care</div>
+        <h1>Think. Create. Transform.</h1>
+        <p>
+          RuchiMind Innovations is an independent startup focused on technology education,
+          digital skills, and creative coding—built around real practice rather than hype.
+        </p>
+        <p>
+          Founded by <strong>Ruchitha KJ</strong>. Target domain: <strong>RuchiMindInnovations.com</strong>
+          (register and verify before public launch).
+        </p>
+        <div class="hero-actions">
+          <a class="btn-rainbow" href="#services">Explore Programmes</a>
+          <a class="btn-outline" href="mailto:kjruchitha598@gmail.com">Email Us</a>
+        </div>
+      </div>
+
+      <figure class="hero-visual">
+        <img
+          id="hero-logo"
+          src="logo.webp"
+          alt="RuchiMind Innovations emblem"
+          onerror="handleLogoError(this, 'hero')"
+        />
+        <div id="hero-logo-fallback" class="emblem-fallback" style="display:none;">
+          <strong>RuchiMind Innovations</strong><br />
+          Place <code>logo.webp</code> next to <code>index.html</code> to display the emblem.
+        </div>
+      </figure>
+    </section>
+
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        <span>Learn</span><span>&bull;</span><span>Practise</span><span>&bull;</span><span>Create</span><span>&bull;</span><span>Innovate</span><span>&bull;</span>
+        <span>HTML &amp; CSS Craft</span><span>&bull;</span><span>Digital Confidence</span><span>&bull;</span>
+        <span>Learn</span><span>&bull;</span><span>Practise</span><span>&bull;</span><span>Create</span><span>&bull;</span><span>Innovate</span><span>&bull;</span>
+        <span>HTML &amp; CSS Craft</span><span>&bull;</span><span>Digital Confidence</span><span>&bull;</span>
+      </div>
+    </div>
+
+    <section id="about">
+      <h2 class="sec-title">About the Startup</h2>
+      <div class="grid">
+        <article class="card c-cyan">
+          <span class="card-tag">Who We Are</span>
+          <h3>Genuine Foundation</h3>
+          <p>An early-stage learning venture helping students build clear digital habits and real project files.</p>
+        </article>
+        <article class="card c-pink">
+          <span class="card-tag">Vision</span>
+          <h3>Trusted Tech Space</h3>
+          <p>Grow into a dependable, approachable name in digital literacy and creative problem-solving.</p>
+        </article>
+        <article class="card c-mint">
+          <span class="card-tag">Mission</span>
+          <h3>Honest Progress</h3>
+          <p>Keep lessons structured, transparent, and grounded—no inflated claims or shortcuts.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2 class="sec-title">What We Offer</h2>
+      <div class="grid">
+        <article class="card c-cyan"><span class="card-tag">Track 01</span><h3>Technology Education</h3><p>Guided sessions that explain how tools work in plain language.</p></article>
+        <article class="card c-pink"><span class="card-tag">Track 02</span><h3>Digital Skills</h3><p>Everyday computer fluency, documents, slides, and visual basics.</p></article>
+        <article class="card c-mint"><span class="card-tag">Track 03</span><h3>Coding &amp; Web</h3><p>Hands-on HTML and CSS layouts plus creative logic building.</p></article>
+        <article class="card c-amber"><span class="card-tag">Track 04</span><h3>Skill Training</h3><p>Step-by-step practice loops with clear checkpoints.</p></article>
+        <article class="card c-cyan"><span class="card-tag">Track 05</span><h3>Creative Innovation</h3><p>Turning bold ideas into finished pages, decks, and mini-projects.</p></article>
+      </div>
+    </section>
+
+    <section id="trust">
+      <h2 class="sec-title">Why People Trust Us</h2>
+      <ul class="trust-list">
+        <li>Clear scope—no fake testimonials or inflated numbers</li>
+        <li>Hands-on building over passive slides</li>
+        <li>Respect for student pace and curiosity</li>
+        <li>Continuous refinement as the startup grows</li>
+      </ul>
+    </section>
+
+    <section id="approach">
+      <h2 class="sec-title">Our Loop</h2>
+      <div class="loop-box">
+        <div class="loop-steps">
+          <span>Learn</span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+          <span>Practise</span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+          <span>Create</span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+          <span>Innovate</span>
+        </div>
+        <p style="color: var(--muted);">Every cycle ends with something you can actually open, inspect, and improve.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="sec-title">Get in Touch</h2>
+      <div class="contact-card">
+        <div>
+          <strong style="font-size: 1.15rem;">RuchiMind Innovations</strong>
+          <p>Questions, admissions, or parent/guardian coordination.</p>
+          <p><strong>Email:</strong> <a href="mailto:kjruchitha598@gmail.com">kjruchitha598@gmail.com</a></p>
+          <p><strong>Target Domain:</strong> RuchiMindInnovations.com</p>
+        </div>
+        <div class="contact-actions">
+          <a class="phone-btn" href="tel:+919980811584">+91 9980811584</a>
+          <a href="mailto:kjruchitha598@gmail.com">kjruchitha598@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    RuchiMind Innovations &bull; Founder: Ruchitha KJ &bull; kjruchitha598@gmail.com
+  </footer>
+
+  <script>
+    function handleLogoError(img, target) {
+      const candidates = [
+        "logo.webp",
+        "logo.png",
+        "logo.jpg",
+        "ChatGPT Image Dec 21, 2026, 05_34_10 PM.webp"
+      ];
+      const currentAttempt = Number(img.dataset.attempt || 0);
+      if (currentAttempt + 1 < candidates.length) {
+        const nextAttempt = currentAttempt + 1;
+        img.dataset.attempt = String(nextAttempt);
+        img.src = candidates[nextAttempt];
+        return;
+      }
+      img.style.display = "none";
+      const fallback = document.getElementById(target + "-logo-fallback");
+      if (fallback) {
+        fallback.style.display = target === "header" ? "inline-flex" : "block";
+      }
+    }
+  </script>
+</body>
+</html>
